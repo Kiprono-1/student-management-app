@@ -1,5 +1,6 @@
 const express = require('express');
 const cors = require('cors');
+const path = require('path');
 const sqlite3 = require('sqlite3').verbose();
 
 const app = express();
@@ -7,6 +8,9 @@ const PORT = process.env.PORT || 3000;
 
 app.use(cors());
 app.use(express.json());
+
+// Serve static HTML web portal
+app.use(express.static(path.join(__dirname, 'public')));
 
 // Initialize SQLite database on remote server
 const db = new sqlite3.Database('./remote_students.db', (err) => {
@@ -30,11 +34,6 @@ db.run(`
         year TEXT NOT NULL
     )
 `);
-
-// Health check endpoint
-app.get('/', (req, res) => {
-    res.json({ message: 'Student Management Remote API is running online!' });
-});
 
 // GET all students
 app.get('/api/students', (req, res) => {
@@ -142,7 +141,12 @@ app.delete('/api/students/:id', (req, res) => {
     });
 });
 
-// Start Express Server on 0.0.0.0 (listens on all network interfaces)
+// Fallback to index.html
+app.get('*', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
+
+// Start Express Server
 app.listen(PORT, '0.0.0.0', () => {
     console.log(`Server listening on http://0.0.0.0:${PORT}`);
 });

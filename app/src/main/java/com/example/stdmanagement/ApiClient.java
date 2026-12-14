@@ -7,12 +7,8 @@ import retrofit2.converter.gson.GsonConverterFactory;
 
 public class ApiClient {
 
-    // IMPORTANT IP ADDRESS GUIDELINES:
-    // 1. Android Emulator testing: "http://10.0.2.2:3000/" (10.0.2.2 points to host PC localhost)
-    // 2. Physical Phone testing on Wi-Fi: "http://10.10.177.138:3000/"
-    // 3. Online Deployed Cloud Server: "https://your-api.onrender.com/"
-    
-    public static String BASE_URL = "http://10.0.2.2:3000/";
+    // Live Render Remote Server URL
+    public static String BASE_URL = "https://studentfrm.onrender.com/";
 
     private static Retrofit retrofit = null;
 
